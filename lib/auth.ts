@@ -1,0 +1,5 @@
+import {cookies} from 'next/headers';import {createHash,randomBytes} from 'crypto';import {db} from './db';
+const COOKIE='octa_session';const hash=(v:string)=>createHash('sha256').update(v).digest('hex');
+export async function createSession(userId:string){const token=randomBytes(32).toString('base64url');const expiresAt=new Date(Date.now()+1000*60*60*24*30);await db.session.create({data:{userId,tokenHash:hash(token),expiresAt}});cookies().set(COOKIE,token,{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',path:'/',expires:expiresAt});}
+export async function currentUser(){const token=cookies().get(COOKIE)?.value;if(!token)return null;const session=await db.session.findFirst({where:{tokenHash:hash(token),expiresAt:{gt:new Date()}},include:{user:{include:{memberships:{include:{workspace:true}}}}}});return session?.user??null;}
+export async function destroySession(){const token=cookies().get(COOKIE)?.value;if(token)await db.session.deleteMany({where:{tokenHash:hash(token)}});cookies().delete(COOKIE);}
