@@ -1,0 +1,2 @@
+import Link from 'next/link';import AuthForm from '@/components/AuthForm';import {login} from '../actions';
+export default function Page(){return <main className="auth"><section className="panel"><div className="brand"><span className="logo">☁</span>OctaCloude</div><h1>Dobro došli nazad</h1><p className="muted">Prijavite se u svoj sigurni radni prostor.</p><AuthForm action={login}/><p>Nemate račun? <Link href="/registracija"><b>Registrujte se</b></Link></p></section></main>}
