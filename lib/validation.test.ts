@@ -1,0 +1,2 @@
+import {describe,expect,it} from 'vitest';import {credentialsSchema,registrationSchema} from './validation';
+describe('validacija autentikacije',()=>{it('normalizuje email',()=>expect(credentialsSchema.parse({email:'OSOBA@EXAMPLE.COM',password:'sigurna-lozinka'}).email).toBe('osoba@example.com'));it('odbija kratku lozinku',()=>expect(credentialsSchema.safeParse({email:'a@b.ba',password:'kratka'}).success).toBe(false));it('odbija prazno ime',()=>expect(registrationSchema.safeParse({email:'a@b.ba',password:'sigurna-lozinka',name:' '}).success).toBe(false))});
